@@ -3,6 +3,45 @@ entries:
   remnawave-panel:
   - annotations:
       artifacthub.io/changes: |
+        - kind: changed
+          description: |
+            Bump appVersion to backend 3.4.11 (from 3.2.3). No required, renamed or
+            removed environment variables. Six DB migrations run on start; one
+            renames internal_squad_host_exclusions to internal_squad_host_links, so
+            a downgrade needs a database restore. Includes the 3.4.3, 3.4.8 and
+            3.4.11 security fixes. Upgrade the panel before the nodes.
+    apiVersion: v2
+    appVersion: 3.4.11
+    created: "2026-12-02T12:05:49.348353399Z"
+    dependencies:
+    - alias: cnpg
+      condition: cnpg.enabled
+      name: cluster
+      repository: https://cloudnative-pg.github.io/charts
+      version: 0.6.0
+    - condition: redis-ha.enabled
+      name: redis-ha
+      repository: https://dandydeveloper.github.io/charts/
+      version: 4.35.10
+    description: A Helm chart for deploying Remnawave Panel on Kubernetes
+    digest: e8b451ab4117c4d39ccd8d578050e24a6854c39e3c70b17b33cc4300a0002c0e
+    home: https://remnawave.github.io/panel
+    keywords:
+    - remnawave
+    - vpn
+    - panel
+    maintainers:
+    - name: remnawave
+    name: remnawave-panel
+    sources:
+    - https://github.com/remnawave/backend
+    - https://github.com/remnawave/remnawave-panel
+    type: application
+    urls:
+    - https://stasian.github.io/remnawave-panel/remnawave-panel-0.6.1.tgz
+    version: 0.6.1
+  - annotations:
+      artifacthub.io/changes: |
         - kind: added
           description: |
             Re-add Gateway API support: gateway.* values render a panel HTTPRoute
@@ -21,7 +60,7 @@ entries:
             exposes the subscription port.
     apiVersion: v2
     appVersion: 3.2.3
-    created: "2026-08-12T13:37:33.041389035Z"
+    created: "2026-12-02T12:05:49.336451782Z"
     dependencies:
     - alias: cnpg
       condition: cnpg.enabled
@@ -57,7 +96,7 @@ entries:
             migrations). Enables Gateway API / injectHosts balancer features.
     apiVersion: v2
     appVersion: 3.2.3
-    created: "2026-08-12T13:37:33.033800191Z"
+    created: "2026-12-02T12:05:49.328844957Z"
     dependencies:
     - alias: cnpg
       condition: cnpg.enabled
@@ -92,7 +131,7 @@ entries:
             Pin appVersion to the latest stable backend release 2.7.4.
     apiVersion: v2
     appVersion: 2.7.4
-    created: "2026-08-12T13:37:33.026728652Z"
+    created: "2026-12-02T12:05:49.321503456Z"
     dependencies:
     - alias: cnpg
       condition: cnpg.enabled
@@ -131,7 +170,7 @@ entries:
             ingress.annotations when unset.
     apiVersion: v2
     appVersion: "2"
-    created: "2026-08-12T13:37:33.019251257Z"
+    created: "2026-12-02T12:05:49.314175313Z"
     dependencies:
     - alias: cnpg
       condition: cnpg.enabled
@@ -167,7 +206,7 @@ entries:
             panel now serves /health.
     apiVersion: v2
     appVersion: "2"
-    created: "2026-08-12T13:37:33.011812189Z"
+    created: "2026-12-02T12:05:49.306857849Z"
     dependencies:
     - alias: cnpg
       condition: cnpg.enabled
@@ -204,7 +243,7 @@ entries:
             see docs/install/helm-chart.md "Migration: removing Gateway API".
     apiVersion: v2
     appVersion: "2"
-    created: "2026-08-12T13:37:33.004494227Z"
+    created: "2026-12-02T12:05:49.299913801Z"
     dependencies:
     - alias: cnpg
       condition: cnpg.enabled
@@ -234,7 +273,7 @@ entries:
     version: 0.3.1
   - apiVersion: v2
     appVersion: "2"
-    created: "2026-08-12T13:37:32.997845973Z"
+    created: "2026-12-02T12:05:49.292811949Z"
     dependencies:
     - alias: cnpg
       condition: cnpg.enabled
@@ -264,7 +303,7 @@ entries:
     version: 0.3.0
   - apiVersion: v2
     appVersion: "2"
-    created: "2026-08-12T13:37:32.986396509Z"
+    created: "2026-12-02T12:05:49.283023594Z"
     dependencies:
     - alias: cnpg
       condition: cnpg.enabled
@@ -294,7 +333,7 @@ entries:
     version: 0.2.1
   - apiVersion: v2
     appVersion: "2"
-    created: "2026-08-12T13:37:32.979176215Z"
+    created: "2026-12-02T12:05:49.275858395Z"
     dependencies:
     - alias: cnpg
       condition: cnpg.enabled
@@ -324,7 +363,7 @@ entries:
     version: 0.2.0
   - apiVersion: v2
     appVersion: "2"
-    created: "2026-08-12T13:37:32.972311179Z"
+    created: "2026-12-02T12:05:49.268560026Z"
     dependencies:
     - alias: cnpg
       condition: cnpg.enabled
@@ -354,7 +393,7 @@ entries:
     version: 0.1.1
   - apiVersion: v2
     appVersion: "2"
-    created: "2026-08-12T13:37:32.965945405Z"
+    created: "2026-12-02T12:05:49.261062204Z"
     dependencies:
     - alias: cnpg
       condition: cnpg.enabled
@@ -382,4 +421,4 @@ entries:
     urls:
     - https://stasian.github.io/remnawave-panel/remnawave-panel-0.1.0.tgz
     version: 0.1.0
-generated: "2026-08-12T13:37:32.958015923Z"
+generated: "2026-12-02T12:05:49.254289228Z"
